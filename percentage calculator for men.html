@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Percentage of Men in the US</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    #result-container {
+      text-align: center;
+      margin: 20px 0 40px;
+      position: sticky;
+      top: 0;
+      background: #0a0a0a;
+      z-index: 10;
+      padding: 10px 0;
+    }
+    #bar-wrapper {
+      width: 100%;
+      max-width: 700px;
+      height: 60px;
+      background: #000000;
+      border: 2px solid #333;
+      margin: 0 auto 10px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    #white-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      background: #ffffff;
+      width: 0%;
+      transition: width 0.5s ease-out;
+    }
+    #percentage-text {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+    #rarity-text {
+      font-size: 1.2em;
+      color: #aaa;
+    }
+    .category {
+      margin: 35px 0 20px;
+    }
+    .category h2 {
+      color: #4da6ff;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 6px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .item input[type="checkbox"] {
+      margin-right: 12px;
+      transform: scale(1.3);
+    }
+    .item label {
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.98em;
+    }
+    @media (max-width: 600px) {
+      #bar-wrapper { height: 50px; }
+      #percentage-text { font-size: 1.3em; }
+      .item label { font-size: 0.95em; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Percentage of Men in the US</h1>
+
+  <div id="result-container">
+    <div id="bar-wrapper">
+      <div id="white-fill"></div>
+    </div>
+    <div id="percentage-text">100.00%</div>
+    <div id="rarity-text">1 in 1</div>
+  </div>
+
+<!-- Height -->
+<div class="category">
+  <h2>Height</h2>
+  <div class="item"><input type="checkbox" id="h1" data-pct="8" checked><label for="h1">Under 5'5": 8%</label></div>
+  <div class="item"><input type="checkbox" id="h2" data-pct="12" checked><label for="h2">5'5" – 5'7": 12%</label></div>
+  <div class="item"><input type="checkbox" id="h3" data-pct="11" checked><label for="h3">5'7" – 5'8": 11%</label></div>
+  <div class="item"><input type="checkbox" id="h4" data-pct="12" checked><label for="h4">5'8" – 5'9": 12%</label></div>
+  <div class="item"><input type="checkbox" id="h5" data-pct="14" checked><label for="h5">5'9" – 5'10": 14%</label></div>
+  <div class="item"><input type="checkbox" id="h6" data-pct="12" checked><label for="h6">5'10" – 5'11": 12%</label></div>
+  <div class="item"><input type="checkbox" id="h7" data-pct="11" checked><label for="h7">5'11" – 6'0": 11%</label></div>
+  <div class="item"><input type="checkbox" id="h8" data-pct="12" checked><label for="h8">6'0" – 6'2": 12%</label></div>
+  <div class="item"><input type="checkbox" id="h9" data-pct="7" checked><label for="h9">6'2" – 6'4": 7%</label></div>
+  <div class="item"><input type="checkbox" id="h10" data-pct="1" checked><label for="h10">6'4"+: 1%</label></div>
+</div>
+
+  <!-- Income -->
+  <div class="category">
+    <h2>Income</h2>
+    <div class="item"><input type="checkbox" id="i1" data-pct="11.0" checked><label for="i1">$0 – $15,000: 11.0%</label></div>
+    <div class="item"><input type="checkbox" id="i2" data-pct="13.0" checked><label for="i2">$15,000 – $30,000: 13.0%</label></div>
+    <div class="item"><input type="checkbox" id="i3" data-pct="13.0" checked><label for="i3">$30,000 – $45,000: 13.0%</label></div>
+    <div class="item"><input type="checkbox" id="i4" data-pct="12.0" checked><label for="i4">$45,000 – $60,000: 12.0%</label></div>
+    <div class="item"><input type="checkbox" id="i5" data-pct="10.0" checked><label for="i5">$60,000 – $75,000: 10.0%</label></div>
+    <div class="item"><input type="checkbox" id="i6" data-pct="9.0" checked><label for="i6">$75,000 – $90,000: 9.0%</label></div>
+    <div class="item"><input type="checkbox" id="i7" data-pct="9.0" checked><label for="i7">$90,000 – $110,000: 9.0%</label></div>
+    <div class="item"><input type="checkbox" id="i8" data-pct="9.0" checked><label for="i8">$110,000 – $150,000: 9.0%</label></div>
+    <div class="item"><input type="checkbox" id="i9" data-pct="6.0" checked><label for="i9">$150,000 – $250,000: 6.0%</label></div>
+    <div class="item"><input type="checkbox" id="i10" data-pct="8.0" checked><label for="i10">$250,000+: 8.0%</label></div>
+  </div>
+
+  <!-- Age -->
+  <div class="category">
+    <h2>Age</h2>
+    <div class="item"><input type="checkbox" id="a1" data-pct="9.7" checked><label for="a1">18–24: 9.7%</label></div>
+    <div class="item"><input type="checkbox" id="a2" data-pct="9.7" checked><label for="a2">25–29: 9.7%</label></div>
+    <div class="item"><input type="checkbox" id="a3" data-pct="9.7" checked><label for="a3">30–34: 9.7%</label></div>
+    <div class="item"><input type="checkbox" id="a4" data-pct="9.7" checked><label for="a4">35–39: 9.7%</label></div>
+    <div class="item"><input type="checkbox" id="a5" data-pct="9.7" checked><label for="a5">40–44: 9.7%</label></div>
+    <div class="item"><input type="checkbox" id="a6" data-pct="8.6" checked><label for="a6">45–49: 8.6%</label></div>
+    <div class="item"><input type="checkbox" id="a7" data-pct="8.6" checked><label for="a7">50–54: 8.6%</label></div>
+    <div class="item"><input type="checkbox" id="a8" data-pct="8.6" checked><label for="a8">55–59: 8.6%</label></div>
+    <div class="item"><input type="checkbox" id="a9" data-pct="13.9" checked><label for="a9">60–69: 13.9%</label></div>
+    <div class="item"><input type="checkbox" id="a10" data-pct="11.8" checked><label for="a10">70+: 11.8%</label></div>
+  </div>
+
+  <!-- Sexual preference -->
+  <div class="category">
+    <h2>Sexual preference</h2>
+    <div class="item"><input type="checkbox" id="s1" data-pct="89.2" checked><label for="s1">Heterosexual/straight: 89.2%</label></div>
+    <div class="item"><input type="checkbox" id="s2" data-pct="1.9" checked><label for="s2">Mostly heterosexual: 1.9%</label></div>
+    <div class="item"><input type="checkbox" id="s3" data-pct="1.9" checked><label for="s3">Bisexual: 1.9%</label></div>
+    <div class="item"><input type="checkbox" id="s4" data-pct="1.0" checked><label for="s4">Mostly homosexual: 1.0%</label></div>
+    <div class="item"><input type="checkbox" id="s5" data-pct="1.0" checked><label for="s5">Homosexual/gay: 1.0%</label></div>
+    <div class="item"><input type="checkbox" id="s6" data-pct="1.0" checked><label for="s6">Asexual: 1.0%</label></div>
+    <div class="item"><input type="checkbox" id="s7" data-pct="1.0" checked><label for="s7">Pansexual/queer/other: 1.0%</label></div>
+    <div class="item"><input type="checkbox" id="s8" data-pct="1.0" checked><label for="s8">Transgender/non-binary: 1.0%</label></div>
+    <div class="item"><input type="checkbox" id="s9" data-pct="1.0" checked><label for="s9">Prefer not to say/unsure: 1.0%</label></div>
+    <div class="item"><input type="checkbox" id="s10" data-pct="1.0" checked><label for="s10">Other: 1.0%</label></div>
+  </div>
+
+  <!-- Marital status -->
+  <div class="category">
+    <h2>Marital status</h2>
+    <div class="item"><input type="checkbox" id="m1" data-pct="20.9" checked><label for="m1">Never married, single: 20.9%</label></div>
+    <div class="item"><input type="checkbox" id="m2" data-pct="6.4" checked><label for="m2">Never married, cohabiting: 6.4%</label></div>
+    <div class="item"><input type="checkbox" id="m3" data-pct="39.1" checked><label for="m3">Married (first marriage): 39.1%</label></div>
+    <div class="item"><input type="checkbox" id="m4" data-pct="10.0" checked><label for="m4">Remarried: 10.0%</label></div>
+    <div class="item"><input type="checkbox" id="m5" data-pct="2.7" checked><label for="m5">Separated: 2.7%</label></div>
+    <div class="item"><input type="checkbox" id="m6" data-pct="8.2" checked><label for="m6">Divorced, not remarried: 8.2%</label></div>
+    <div class="item"><input type="checkbox" id="m7" data-pct="3.6" checked><label for="m7">Widowed, not remarried: 3.6%</label></div>
+    <div class="item"><input type="checkbox" id="m8" data-pct="6.4" checked><label for="m8">In committed relationship (not cohabiting/married): 6.4%</label></div>
+    <div class="item"><input type="checkbox" id="m9" data-pct="1.8" checked><label for="m9">Other domestic partnership: 1.8%</label></div>
+    <div class="item"><input type="checkbox" id="m10" data-pct="0.9" checked><label for="m10">Prefer not to say: 0.9%</label></div>
+  </div>
+
+  <!-- Body Fat percentage -->
+  <div class="category">
+    <h2>Body Fat percentage</h2>
+    <div class="item"><input type="checkbox" id="b1" data-pct="2.7" checked><label for="b1">Shredded, full six-pack, veins visible: Under 12%: 2.7%</label></div>
+    <div class="item"><input type="checkbox" id="b2" data-pct="6.4" checked><label for="b2">Very lean, clear defined abs: 12–15%: 6.4%</label></div>
+    <div class="item"><input type="checkbox" id="b3" data-pct="8.2" checked><label for="b3">Lean, noticeable abs outlines: 15–18%: 8.2%</label></div>
+    <div class="item"><input type="checkbox" id="b4" data-pct="8.2" checked><label for="b4">Moderately lean, some muscle shape: 18–20%: 8.2%</label></div>
+    <div class="item"><input type="checkbox" id="b5" data-pct="9.1" checked><label for="b5">Average-lean, faint definition possible: 20–22%: 9.1%</label></div>
+    <div class="item"><input type="checkbox" id="b6" data-pct="10.0" checked><label for="b6">Typical average, soft midsection: 22–25%: 10.0%</label></div>
+    <div class="item"><input type="checkbox" id="b7" data-pct="9.1" checked><label for="b7">Above average, noticeable softness: 25–27%: 9.1%</label></div>
+    <div class="item"><input type="checkbox" id="b8" data-pct="16.3" checked><label for="b8">High average, significant belly fat: 27–30%: 16.3%</label></div>
+    <div class="item"><input type="checkbox" id="b9" data-pct="16.4" checked><label for="b9">Overweight range, prominent abdominal fat: 30–35%: 16.4%</label></div>
+    <div class="item"><input type="checkbox" id="b10" data-pct="13.6" checked><label for="b10">Severely high, substantial excess fat: 35%+: 13.6%</label></div>
+  </div>
+
+  <!-- Race -->
+  <div class="category">
+    <h2>Race</h2>
+    <div class="item"><input type="checkbox" id="r1" data-pct="55.4" checked><label for="r1">White (non-Hispanic): 55.4%</label></div>
+    <div class="item"><input type="checkbox" id="r2" data-pct="11.2" checked><label for="r2">Black/African American: 11.2%</label></div>
+    <div class="item"><input type="checkbox" id="r3" data-pct="19.6" checked><label for="r3">Hispanic/Latino (any race): 19.6%</label></div>
+    <div class="item"><input type="checkbox" id="r4" data-pct="6.5" checked><label for="r4">Asian: 6.5%</label></div>
+    <div class="item"><input type="checkbox" id="r5" data-pct="0.9" checked><label for="r5">American Indian/Alaska Native: 0.9%</label></div>
+    <div class="item"><input type="checkbox" id="r6" data-pct="0.9" checked><label for="r6">Native Hawaiian/Pacific Islander: 0.9%</label></div>
+    <div class="item"><input type="checkbox" id="r7" data-pct="0.9" checked><label for="r7">Middle Eastern/North African: 0.9%</label></div>
+    <div class="item"><input type="checkbox" id="r8" data-pct="3.7" checked><label for="r8">Two or more races: 3.7%</label></div>
+    <div class="item"><input type="checkbox" id="r9" data-pct="0.9" checked><label for="r9">Other: 0.9%</label></div>
+  </div>
+
+  <!-- Education -->
+  <div class="category">
+    <h2>Education</h2>
+    <div class="item"><input type="checkbox" id="e1" data-pct="8.3" checked><label for="e1">No high school diploma: 8.3%</label></div>
+    <div class="item"><input type="checkbox" id="e2" data-pct="27.7" checked><label for="e2">High school graduate: 27.7%</label></div>
+    <div class="item"><input type="checkbox" id="e3" data-pct="18.5" checked><label for="e3">Some college / associate's: 18.5%</label></div>
+    <div class="item"><input type="checkbox" id="e4" data-pct="20.4" checked><label for="e4">Bachelor's degree: 20.4%</label></div>
+    <div class="item"><input type="checkbox" id="e5" data-pct="3.7" checked><label for="e5">Some graduate school: 3.7%</label></div>
+    <div class="item"><input type="checkbox" id="e6" data-pct="8.3" checked><label for="e6">Master's degree: 8.3%</label></div>
+    <div class="item"><input type="checkbox" id="e7" data-pct="2.8" checked><label for="e7">Professional degree (MD, JD, etc.): 2.8%</label></div>
+    <div class="item"><input type="checkbox" id="e8" data-pct="1.9" checked><label for="e8">Doctorate / PhD: 1.9%</label></div>
+    <div class="item"><input type="checkbox" id="e9" data-pct="6.5" checked><label for="e9">Trade / vocational certification: 6.5%</label></div>
+    <div class="item"><input type="checkbox" id="e10" data-pct="1.9" checked><label for="e10">Prefer not to say: 1.9%</label></div>
+  </div>
+
+  <!-- Religious Affiliation -->
+  <div class="category">
+    <h2>Religious Affiliation</h2>
+    <div class="item"><input type="checkbox" id="rel1" data-pct="40.3" checked><label for="rel1">Christian (Protestant): 40.3%</label></div>
+    <div class="item"><input type="checkbox" id="rel2" data-pct="18.7" checked><label for="rel2">Christian (Catholic): 18.7%</label></div>
+    <div class="item"><input type="checkbox" id="rel3" data-pct="2.8" checked><label for="rel3">Christian (other/unspecified): 2.8%</label></div>
+    <div class="item"><input type="checkbox" id="rel4" data-pct="1.9" checked><label for="rel4">Jewish: 1.9%</label></div>
+    <div class="item"><input type="checkbox" id="rel5" data-pct="0.9" checked><label for="rel5">Muslim: 0.9%</label></div>
+    <div class="item"><input type="checkbox" id="rel6" data-pct="0.9" checked><label for="rel6">Hindu: 0.9%</label></div>
+    <div class="item"><input type="checkbox" id="rel7" data-pct="0.9" checked><label for="rel7">Buddhist: 0.9%</label></div>
+    <div class="item"><input type="checkbox" id="rel8" data-pct="5.6" checked><label for="rel8">Atheist / Agnostic: 5.6%</label></div>
+    <div class="item"><input type="checkbox" id="rel9" data-pct="6.5" checked><label for="rel9">Spiritual but not religious: 6.5%</label></div>
+    <div class="item"><input type="checkbox" id="rel10" data-pct="21.5" checked><label for="rel10">None / Secular / Other: 21.5%</label></div>
+  </div>
+
+  <!-- Political Views / Affiliation -->
+  <div class="category">
+    <h2>Political Views / Affiliation</h2>
+    <div class="item"><input type="checkbox" id="p1" data-pct="7.6" checked><label for="p1">Very liberal: 7.6%</label></div>
+    <div class="item"><input type="checkbox" id="p2" data-pct="11.8" checked><label for="p2">Liberal: 11.8%</label></div>
+    <div class="item"><input type="checkbox" id="p3" data-pct="16.0" checked><label for="p3">Moderate / Centrist: 16.0%</label></div>
+    <div class="item"><input type="checkbox" id="p4" data-pct="16.0" checked><label for="p4">Conservative: 16.0%</label></div>
+    <div class="item"><input type="checkbox" id="p5" data-pct="7.6" checked><label for="p5">Very conservative: 7.6%</label></div>
+    <div class="item"><input type="checkbox" id="p6" data-pct="2.8" checked><label for="p6">Libertarian: 2.8%</label></div>
+    <div class="item"><input type="checkbox" id="p7" data-pct="29.8" checked><label for="p7">Independent / No affiliation: 29.8%</label></div>
+    <div class="item"><input type="checkbox" id="p8" data-pct="4.9" checked><label for="p8">Apolitical: 4.9%</label></div>
+    <div class="item"><input type="checkbox" id="p9" data-pct="1.4" checked><label for="p9">Other: 1.4%</label></div>
+    <div class="item"><input type="checkbox" id="p10" data-pct="2.1" checked><label for="p10">Prefer not to say: 2.1%</label></div>
+  </div>
+
+  <!-- Children / Family Plans -->
+  <div class="category">
+    <h2>Children / Family Plans</h2>
+    <div class="item"><input type="checkbox" id="c1" data-pct="9.4" checked><label for="c1">Has children (wants more): 9.4%</label></div>
+    <div class="item"><input type="checkbox" id="c2" data-pct="27.3" checked><label for="c2">Has children (doesn't want more): 27.3%</label></div>
+    <div class="item"><input type="checkbox" id="c3" data-pct="12.9" checked><label for="c3">No children (wants them): 12.9%</label></div>
+    <div class="item"><input type="checkbox" id="c4" data-pct="12.9" checked><label for="c4">No children (doesn't want them): 12.9%</label></div>
+    <div class="item"><input type="checkbox" id="c5" data-pct="9.4" checked><label for="c5">No children (open/undecided): 9.4%</label></div>
+    <div class="item"><input type="checkbox" id="c6" data-pct="9.4" checked><label for="c6">Has adult children: 9.4%</label></div>
+    <div class="item"><input type="checkbox" id="c7" data-pct="5.0" checked><label for="c7">Step-parent experience: 5.0%</label></div>
+    <div class="item"><input type="checkbox" id="c8" data-pct="7.9" checked><label for="c8">Wants to be childfree: 7.9%</label></div>
+    <div class="item"><input type="checkbox" id="c9" data-pct="2.9" checked><label for="c9">Open to adoption/fostering: 2.9%</label></div>
+    <div class="item"><input type="checkbox" id="c10" data-pct="2.9" checked><label for="c10">Not applicable / Prefer not to say: 2.9%</label></div>
+  </div>
+
+  <!-- Smoking / Tobacco Use -->
+  <div class="category">
+    <h2>Smoking / Tobacco Use</h2>
+    <div class="item"><input type="checkbox" id="sm1" data-pct="53.0" checked><label for="sm1">Non-smoker / Never smoked: 53.0%</label></div>
+    <div class="item"><input type="checkbox" id="sm2" data-pct="12.3" checked><label for="sm2">Former smoker: 12.3%</label></div>
+    <div class="item"><input type="checkbox" id="sm3" data-pct="2.9" checked><label for="sm3">Occasional / Social smoker: 2.9%</label></div>
+    <div class="item"><input type="checkbox" id="sm4" data-pct="9.4" checked><label for="sm4">Regular smoker (cigarettes): 9.4%</label></div>
+    <div class="item"><input type="checkbox" id="sm5" data-pct="3.6" checked><label for="sm5">Vapes / E-cigarettes only: 3.6%</label></div>
+    <div class="item"><input type="checkbox" id="sm6" data-pct="9.4" checked><label for="sm6">Marijuana user (recreational): 9.4%</label></div>
+    <div class="item"><input type="checkbox" id="sm7" data-pct="2.9" checked><label for="sm7">Marijuana user (medical): 2.9%</label></div>
+    <div class="item"><input type="checkbox" id="sm8" data-pct="2.9" checked><label for="sm8">Other tobacco (cigars, chew): 2.9%</label></div>
+    <div class="item"><input type="checkbox" id="sm9" data-pct="2.2" checked><label for="sm9">Quit recently: 2.2%</label></div>
+    <div class="item"><input type="checkbox" id="sm10" data-pct="1.4" checked><label for="sm10">Prefer not to say: 1.4%</label></div>
+  </div>
+
+  <!-- Drinking / Alcohol Use -->
+  <div class="category">
+    <h2>Drinking / Alcohol Use</h2>
+    <div class="item"><input type="checkbox" id="d1" data-pct="26.4" checked><label for="d1">Non-drinker / Teetotaler: 26.4%</label></div>
+    <div class="item"><input type="checkbox" id="d2" data-pct="26.4" checked><label for="d2">Social drinker (occasional): 26.4%</label></div>
+    <div class="item"><input type="checkbox" id="d3" data-pct="14.4" checked><label for="d3">Moderate drinker: 14.4%</label></div>
+    <div class="item"><input type="checkbox" id="d4" data-pct="10.4" checked><label for="d4">Regular / Weekend drinker: 10.4%</label></div>
+    <div class="item"><input type="checkbox" id="d5" data-pct="5.6" checked><label for="d5">Heavy / Frequent drinker: 5.6%</label></div>
+    <div class="item"><input type="checkbox" id="d6" data-pct="3.2" checked><label for="d6">Recovering / Sober: 3.2%</label></div>
+    <div class="item"><input type="checkbox" id="d7" data-pct="5.6" checked><label for="d7">Drinks rarely: 5.6%</label></div>
+    <div class="item"><input type="checkbox" id="d8" data-pct="6.4" checked><label for="d8">Only wine/beer: 6.4%</label></div>
+    <div class="item"><input type="checkbox" id="d9" data-pct="1.6" checked><label for="d9">Prefer not to say: 1.6%</label></div>
+  </div>
+
+  <!-- Location / Distance -->
+  <div class="category">
+    <h2>Location / Distance</h2>
+    <div class="item"><input type="checkbox" id="l1" data-pct="18.0" checked><label for="l1">Major city: 18.0%</label></div>
+    <div class="item"><input type="checkbox" id="l2" data-pct="23.0" checked><label for="l2">Urban: 23.0%</label></div>
+    <div class="item"><input type="checkbox" id="l3" data-pct="33.0" checked><label for="l3">Suburb: 33.0%</label></div>
+    <div class="item"><input type="checkbox" id="l4" data-pct="13.0" checked><label for="l4">Town: 13.0%</label></div>
+    <div class="item"><input type="checkbox" id="l5" data-pct="13.0" checked><label for="l5">Rural: 13.0%</label></div>
+  </div>
+
+<!-- Region -->
+<div class="category">
+  <h2>Region</h2>
+  <div class="item"><input type="checkbox" id="reg1" data-pct="4.3" checked><label for="reg1">New England (CT, ME, MA, NH, RI, VT): 4.3%</label></div>
+  <div class="item"><input type="checkbox" id="reg2" data-pct="12.7" checked><label for="reg2">Middle Atlantic (NJ, NY, PA): 12.7%</label></div>
+  <div class="item"><input type="checkbox" id="reg3" data-pct="13.9" checked><label for="reg3">East North Central (IL, IN, MI, OH, WI): 13.9%</label></div>
+  <div class="item"><input type="checkbox" id="reg4" data-pct="6.5" checked><label for="reg4">West North Central (IA, KS, MN, MO, NE, ND, SD): 6.5%</label></div>
+  <div class="item"><input type="checkbox" id="reg5" data-pct="20.1" checked><label for="reg5">South Atlantic (DE, DC, FL, GA, MD, NC, SC, VA, WV): 20.1%</label></div>
+  <div class="item"><input type="checkbox" id="reg6" data-pct="5.8" checked><label for="reg6">East South Central (AL, KY, MS, TN): 5.8%</label></div>
+  <div class="item"><input type="checkbox" id="reg7" data-pct="12.4" checked><label for="reg7">West South Central (AR, LA, OK, TX): 12.4%</label></div>
+  <div class="item"><input type="checkbox" id="reg8" data-pct="7.6" checked><label for="reg8">Mountain (AZ, CO, ID, MT, NV, NM, UT, WY): 7.6%</label></div>
+  <div class="item"><input type="checkbox" id="reg9" data-pct="16.7" checked><label for="reg9">Pacific (AK, CA, HI, OR, WA): 16.7%</label></div>
+</div>
+
+<div style="text-align: center; margin: 40px 0 20px; font-size: 0.9em; color: #888; max-width: 700px; margin-left: auto; margin-right: auto;">
+  <p><strong>Note:</strong> This assumes independent traits; real correlations may vary results slightly.</p>
+</div>
+
+<script>
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  const whiteFill = document.getElementById('white-fill');
+  const pctText = document.getElementById('percentage-text');
+  const rarityText = document.getElementById('rarity-text');
+
+  // Add this new element for the count
+  const countText = document.createElement('div');
+  countText.id = 'count-text';
+  countText.style.fontSize = '1.1em';
+  countText.style.color = '#ccc';
+  countText.style.marginTop = '5px';
+  document.getElementById('result-container').appendChild(countText);
+
+  const TOTAL_MEN = 135000000;  // 135 million adult men in the US (your assumption)
+
+  function calculatePercentage() {
+    let overallPct = 1;
+
+    document.querySelectorAll('.category').forEach(category => {
+      let catSum = 0;
+      let checkedCount = 0;
+
+      category.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        if (cb.checked) {
+          catSum += parseFloat(cb.dataset.pct) || 0;
+          checkedCount++;
+        }
+      });
+
+      let categoryContribution;
+      if (checkedCount === 0) {
+        categoryContribution = 0;  // No selections = exclude all in this category
+      } else {
+        categoryContribution = catSum / 100;
+      }
+
+      overallPct *= categoryContribution;
+    });
+
+    const finalPct = overallPct * 100;
+    const displayPct = finalPct.toFixed(4);
+    whiteFill.style.width = finalPct + '%';
+    pctText.textContent = displayPct + '%';
+
+    if (finalPct > 0) {
+      const oneIn = Math.round(100 / finalPct);
+      rarityText.textContent = '1 in ' + oneIn.toLocaleString();
+      
+      // New: Calculate and show estimated number of men
+      const numMen = Math.round(TOTAL_MEN * (finalPct / 100));
+      countText.textContent = numMen.toLocaleString() + ' men';
+    } else {
+      rarityText.textContent = '0% — impossible match';
+      countText.textContent = '0 men';
+    }
+  }
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', calculatePercentage);
+  });
+
+  // Initial calculation (all checked = 100%)
+  calculatePercentage();
+</script>
+
+</body>
+</html>
